@@ -35,7 +35,7 @@ cd scripts && TARGET=https://akinwunmi-akinrimisi.netlify.app node mobile-audit.
 | Script | Answers |
 |---|---|
 | `mobile-audit.mjs` | Across 5 device widths: tap targets under 44px, text under 12px, real horizontal overflow, console errors. **The main gate — run before every deploy.** |
-| `verify.mjs` | Does the nav highlight track each section? Light-mode contrast sample. |
+| `pages.mjs` | **Run after touching the nav, a heading, or any internal link.** One `h1` per page, nav marks the current page, every link and anchor resolves, old single-page links forward. |
 | `shot.mjs` | Screenshots dark/light, desktop/mobile, full-page. Reports unrevealed `.reveal` count. |
 | `why.mjs` | Diagnoses *which* elements are unrevealed or overflowing, by selector. Use when a gate above fails. |
 | `marquee.mjs` | Samples the hero marquee transform over time to prove it is moving; checks card hover lift and spotlight vars. |
@@ -48,7 +48,9 @@ cd scripts && TARGET=https://akinwunmi-akinrimisi.netlify.app node mobile-audit.
 | `scan-secrets.mjs` | Scans *staged* blobs for credentials. Runs automatically from `.githooks/pre-commit`; also `npm run scan`. |
 | `gen-headers.mjs` | Generates `dist/_headers`, `vercel.json` and `dist/vercel.json`. Runs in `npm run build`. `--check` (via `npm run verify:headers`) fails if the committed `vercel.json` has drifted. |
 | `fetch-fonts.mjs` | Re-downloads the self-hosted webfonts. Only needed when the font list changes. |
-| `images.py` | Regenerates `public/akin-*.webp|jpg` and the OG card from `akin.png`. Run after changing the photo or the palette. |
+| `portrait.py` | Crops the supplied photo to the 640x800 portrait and fills the name set in its backdrop. |
+| `platform-shots.mjs` | Photographs the public landing page of each platform. Set `OUT` to an existing folder. |
+| `images.py` | Regenerates the portrait variants and the OG card from `SRC` (portrait.py output), and the platform images from `SHOTS`. |
 | `prerender.mjs` | **Runs automatically as part of `npm run build`** — see below. |
 
 ## Verifying a secret scanner
@@ -60,7 +62,8 @@ scanner exits non-zero, then remove the file. Do not skip this.
 
 ## prerender.mjs
 
-Bakes the rendered app into `dist/index.html`, because a Vite SPA otherwise ships an
+Writes one file per entry in `src/pages.json` (`/work` is `dist/work.html`), each with its
+own title, description and canonical, and bakes the rendered page into it, because a Vite SPA otherwise ships an
 empty `<div id="root">` and non-rendering crawlers see no content at all.
 
 It serves `dist/` on a throwaway port, loads it in Chromium, force-adds `is-visible` to
@@ -68,7 +71,7 @@ every `.reveal` (otherwise the baked markup would be indexed at `opacity: 0`), a
 injects the rendered `#root` innerHTML back into the file.
 
 **It refuses to write** if the page threw, if it cannot find `<div id="root"></div>`, or
-if under 2,000 characters of text rendered — a silently empty prerender is worse than
+if under 1,500 characters of text rendered — a silently empty prerender is worse than
 none. Use `npm run build:nopre` to skip it.
 
 This is not hydration. React still mounts with `createRoot` and replaces the markup;

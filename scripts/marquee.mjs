@@ -31,6 +31,7 @@ const meta = await p.evaluate(()=>{
 console.log('meta:', JSON.stringify(meta))
 
 // Hover a project card: does it lift and light up?
+await p.goto((process.env.TARGET || 'http://localhost:4321') + '/work',{waitUntil:'networkidle'})
 await p.locator('#work').scrollIntoViewIfNeeded(); await p.waitForTimeout(1200)
 const card = p.locator('#work article').first()
 const before = await card.evaluate(el=>getComputedStyle(el).transform)

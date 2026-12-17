@@ -3,46 +3,39 @@ export const profile = {
   shortName: 'Akinwunmi',
   monogram: 'AA',
   role: 'Cloud DevOps Engineer · AI Automation Architect',
-  location: 'Lagos, Nigeria — working across WAT, GMT and EST',
-  availability: 'Available for automation engagements',
+  location: 'Lagos, Nigeria. I work on West African, UK and US hours.',
+  availability: 'Taking on new projects',
   email: 'akinolaakinrimisi@gmail.com',
+  whatsapp: '2347084863705',
+  whatsappMessage: "Hello Akinwunmi, I'm interested in working with you.",
   linkedin: 'https://www.linkedin.com/in/akinwunmi-akinrimisi-1397a4139/',
   github: 'https://github.com/akinwunmi-akinrimisi?tab=repositories',
   cv: '/Akinwunmi-Akinrimisi-CV.pdf',
   photo: {
-    webp640: '/akin-640.webp',
-    webp960: '/akin-960.webp',
-    webp1280: '/akin-1280.webp',
-    jpg: '/akin-960.jpg',
+    webp480: '/portrait-480.webp',
+    webp640: '/portrait-640.webp',
+    jpg: '/portrait-640.jpg',
   },
-  // The two labels floating beside the hero portrait. Kept short — they sit
+  // The two labels floating beside the hero portrait. Kept short: they sit
   // over the photo edge on narrow screens and wrap badly past ~18 characters.
   photoChips: [
-    { icon: 'bolt', label: 'Shipped', value: '40+ workflows' },
+    { icon: 'bolt', label: 'Running', value: '40+ automations' },
     { icon: 'cloud', label: 'AWS', value: 'Certified ×3' },
   ],
   headline: ['I build systems that', 'run the business', 'while you sleep.'],
   headlineAccentLine: 1,
   subline:
-    'Five years of AWS infrastructure and CI/CD underneath, AI automation on top. I design the pipelines, agents and workflows that take repetitive work off a team permanently — then hand them over documented, instrumented and running without me.',
+    'Your customers get answered, orders get paid for and delivered, and leads get followed up, without anyone on your team doing it by hand. I set it up on five years of AWS cloud engineering, so it is still running months later, and I hand it over with instructions, a dashboard and alerts for when something breaks.',
 } as const
 
-export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Cloud', href: '#cloud' },
-  { label: 'Process', href: '#process' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
-] as const
-
 export const metrics = [
-  { value: 4, suffix: '+', label: 'Years engineering on AWS', sub: 'Cloud DevOps since Oct 2021' },
-  { value: 40, suffix: '+', label: 'Production automation workflows', sub: 'Running unattended across five systems' },
-  { value: 16000, suffix: '+', label: 'Records piped into Supabase', sub: 'Through migration, intact' },
-  { value: 121, suffix: '', label: 'Emails in one automated sequence', sub: 'Cohort-gated, self-scheduling' },
+  { value: 5, suffix: '+', label: 'Years building on AWS', sub: "Amazon's cloud, since Oct 2021" },
+  { value: 40, suffix: '+', label: 'Automations running in live businesses', sub: 'Across five systems, with no one pressing a button' },
+  { value: 16000, suffix: '+', label: 'Records moved to a new database', sub: 'Not one lost on the way' },
+  { value: 121, suffix: '', label: 'Emails in one automated sequence', sub: 'Each subscriber on their own schedule' },
 ] as const
 
-export const flowNodes = ['Trigger', 'Enrich', 'Decide', 'Act', 'Observe'] as const
+export const flowNodes = ['Enquiry', 'Look up', 'Decide', 'Act', 'Report'] as const
 
 export type Project = {
   id: string
@@ -63,119 +56,177 @@ export const projects: Project[] = [
     id: 'operscale-dossier',
     index: '01',
     name: 'Operscale Dossier',
-    tagline: 'A digital product funnel that sells and fulfils itself',
-    domain: 'Revenue automation',
+    tagline: 'A digital product that sells and delivers itself',
+    domain: 'Sales and delivery',
     year: '2026',
     problem:
-      'A digital product launch needs the entire chain — capture, nurture, sell, deliver, follow up — to run without a person in the loop. Every manual handoff between those steps is a place the launch quietly stops working at 2am.',
+      'Selling a digital product takes five steps: collect the email, warm the buyer up, take payment, deliver the file, follow up. Wherever a person has to move the buyer to the next step, sales stop at 2am, because nobody is awake to do it.',
     build: [
-      'Lead-magnet, sales and post-purchase pages with dynamic price-stepped variants driven off a single query parameter',
-      'A 121-email Brevo sequence with a cohort-gated daily sender, so each subscriber advances on their own clock rather than a global one',
-      'Paystack checkout → n8n webhook → fulfilment email carrying an unguessable download link, with the order row flipped to paid in the same transaction',
-      'Supabase for segment capture and asset storage; GA4 and TikTok click attribution wired through to conversion',
-      'Traefik + Docker on a self-managed VPS, sharing infrastructure with three other production stacks',
+      'Free-guide, sales and after-purchase pages, where one setting in the link changes the price shown',
+      'A 121-email sequence in Brevo that sends each subscriber their next email based on the day they joined, not one date for everyone',
+      'Paystack checkout connected to n8n: the moment a payment clears, the order is marked paid and the buyer is emailed a private download link',
+      'Supabase stores sign-ups and files, and Google Analytics and TikTok tracking show which ad led to each sale',
+      'Hosted with Docker and Traefik on a private server that also runs three other live systems',
     ],
     result: [
-      'Payment to delivery completes unattended in seconds — no founder involvement in any purchase',
-      'A seven-email post-purchase track continues automatically after fulfilment',
-      'Price changes propagate from one config to sales page, checkout amount and email templates at once',
+      'A buyer pays and has the product within seconds, with nobody on the team involved',
+      'Seven follow-up emails go out on their own after every purchase',
+      'Changing the price in one place updates the sales page, the checkout and every email',
     ],
     stack: ['n8n', 'Brevo', 'Paystack', 'Supabase', 'Next.js', 'Docker', 'Traefik', 'GA4'],
-    flow: ['Lead magnet', 'Segment capture', '121-email sequence', 'Paystack', 'n8n fulfilment', 'Post-purchase track'],
+    flow: ['Free guide', 'Sign-up', '121 emails', 'Paystack payment', 'Instant delivery', 'Follow-up emails'],
   },
   {
     id: 'cloudboosta-learning-ops',
     index: '02',
     name: 'Cloudboosta Learning Ops',
-    tagline: 'Two training cohorts running on autopilot',
-    domain: 'Education operations',
+    tagline: 'Two training classes run without anyone doing it by hand',
+    domain: 'Training business',
     year: '2025–2026',
     problem:
-      'Running a cohort by hand — daily lessons, quizzes, scoring, nudges, progress reports — is survivable once. It does not survive a second concurrent cohort, and it never survives a third.',
+      'Running a training class by hand means sending the daily lesson, setting quizzes, marking them, chasing students who fall behind and reporting progress. One class is manageable. Two at the same time is not, and a third breaks it.',
     build: [
-      'An n8n workflow suite sending daily micro-learning at 07:00 WAT, Monday to Friday, that auto-stops when a syllabus completes',
-      'A quiz platform with email-link auto-authentication and a two-track UI, so a student clicks once from their inbox and is already signed in',
-      'A Command Center admin dashboard managing four programmes, plus students, quizzes, curriculum and cohorts from one place',
-      'Weekly Slack score reports replacing per-event notifications, with every trailing notify node gated behind a single switch',
-      'Per-cohort pause and resume controls, used to freeze all student email during a curriculum rewrite without losing sequence position',
+      'n8n workflows that send a short lesson at 7am WAT, Monday to Friday, and stop on their own when the course ends',
+      'A quiz site students open in one click from their email, already signed in',
+      'An admin dashboard, the Command Center, that runs four programmes and their students, quizzes, lessons and classes from one screen',
+      'One weekly score report in Slack in place of a message for every event, with the other notifications behind a single on/off switch',
+      'Pause and resume for each class, used to hold all student emails during a course rewrite without anyone losing their place',
     ],
     result: [
-      'Cloud Computing and Advanced DevOps tracks run concurrently on the same engine',
-      '158 curriculum rows rewritten basics-first and redelivered without a break in cadence',
-      'Student Slack noise cut from per-event to one report per cohort per week',
+      'The Cloud Computing and Advanced DevOps courses run at the same time on the same system',
+      '158 lessons rewritten and resent without a single missed day for students',
+      'Slack messages cut from one per event to one report per class per week',
     ],
     stack: ['n8n', 'Supabase', 'React', 'Netlify', 'Resend', 'Slack API', 'PostgreSQL'],
-    flow: ['Cohort schedule', 'Daily sender', 'Quiz platform', 'Scoring', 'Slack report', 'Command Center'],
+    flow: ['Class schedule', 'Daily lesson', 'Quiz', 'Marking', 'Weekly report', 'Admin dashboard'],
   },
   {
     id: 'ai-voice-sales-agent',
     index: '03',
     name: 'AI Voice Sales Agent',
-    tagline: 'A voice agent that qualifies, books and follows up',
-    domain: 'Conversational AI',
+    tagline: 'An AI that takes sales calls, books meetings and follows up',
+    domain: 'Sales calls',
     year: '2026',
     problem:
-      'Discovery and qualification calls consume the most founder hours and the least founder judgement. The conversation is structured, the outcomes are finite, and the follow-up is always the same five emails.',
+      "Discovery calls take more of a founder's time than almost anything else, and need the least of their judgement. The questions are the same every time, there are only a few possible outcomes, and the follow-up is always one of five emails.",
     build: [
-      'A real-time voice agent on Retell with a FastAPI tool layer exposing six live tools, including Cal.com booking and advisory scheduling',
-      'Nine n8n workflows behind the agent handling routing, enrichment and post-call orchestration',
-      'Supabase holding conversation state so a call can be resumed and audited rather than merely logged',
-      'Five Claude-generated email types selected by call outcome, so follow-up matches what was actually said',
-      'A React operator console for reviewing calls and intervening when the agent defers',
+      'A live voice agent on Retell that can use six tools during the call, including booking a meeting on Cal.com',
+      'Nine n8n workflows behind it that route the call, look up the caller and handle everything after the call ends',
+      'Every conversation saved in Supabase, so a call can be picked up again and checked, not only logged',
+      'Five follow-up emails written by Claude and chosen by how the call ended, so the email matches what was said',
+      'An operator screen for reviewing calls and stepping in when the agent hands over',
     ],
     result: [
-      'Completed an unassisted eight-minute live sales call with both tools firing correctly mid-conversation',
-      'Follow-up email dispatches within the same minute the call ends',
-      'Built and entered for the Gemini Live Agent Challenge in the Live Agents category',
+      'Ran an eight-minute live sales call on its own, using both of its tools correctly while it talked',
+      'The follow-up email goes out in the same minute the call ends',
+      'Entered in the Gemini Live Agent Challenge, Live Agents category',
     ],
     stack: ['Retell', 'Gemini Live', 'FastAPI', 'Python', 'n8n', 'Supabase', 'Claude', 'React', 'Cal.com'],
-    flow: ['Inbound call', 'Live agent', 'Tool calls', 'Cal.com booking', 'Outcome routing', 'AI follow-up'],
+    flow: ['Incoming call', 'AI answers', 'Checks details', 'Books meeting', 'Sorts outcome', 'Follow-up email'],
   },
   {
     id: 'vision-gridai',
     index: '04',
     name: 'Vision GridAI',
-    tagline: 'Content intelligence, from niche discovery to finished script',
-    domain: 'Data & AI pipeline',
+    tagline: 'Research that decides what content to make, then writes the script',
+    domain: 'Content research',
     year: '2026',
     problem:
-      'Deciding what content to make is guesswork dressed as strategy. The research behind one good decision takes hours, and it is the same research every time.',
+      'Most decisions about what content to make are guesses. Doing the research properly takes hours, and it is the same research every time, which is exactly the kind of work a system should do.',
     build: [
-      'Twenty-plus chained n8n workflows spanning niche discovery, topic generation, outlier and SEO scoring, viability reporting and script generation',
-      'A Supabase/PostgreSQL schema of 21 tables with a PL/pgSQL render layer that assembles project intelligence at the database, making the handoff between stages structural instead of best-effort',
-      'CI-enforced coverage checks so a new stage cannot ship without declaring the intelligence it consumes',
-      'Webhook authentication standardised across sixteen-plus workflows after an audit found credential mismatches silently dropping payloads',
+      'More than twenty linked n8n workflows that find a niche, suggest topics, score them against top performers and search demand, report whether a topic is worth making, then write the script',
+      "A 21-table Supabase database that assembles each project's research itself, so nothing is dropped between one step and the next",
+      'Automatic checks that block a new step from going live until it states which research it relies on',
+      'One login method across sixteen workflows, after an audit found mismatched credentials were quietly losing data',
     ],
     result: [
-      'Seventeen of eighteen planned features shipped across eight sprints',
-      'A recurring intelligence-drop bug fixed permanently at the data layer, after four earlier surface fixes had each decayed',
-      'Twenty-two structural fixes landed across sixteen workflows from a single systematic audit',
+      '17 of 18 planned features delivered across eight sprints',
+      'A bug that kept losing research fixed for good in the database, after four earlier patches had each worn off',
+      'Twenty-two fixes across sixteen workflows from a single audit',
     ],
     stack: ['n8n', 'Supabase', 'PostgreSQL', 'PL/pgSQL', 'Claude', 'Python', 'YouTube Data API'],
-    flow: ['Niche discovery', 'Topic generation', 'Outlier + SEO scoring', 'Viability report', 'Script generation'],
+    flow: ['Find a niche', 'Suggest topics', 'Score topics', 'Worth making?', 'Write script'],
   },
   {
     id: 'bridge',
     index: '05',
     name: 'Bridge',
-    tagline: 'A sponsor and job intelligence pipeline built to survive its own schema',
-    domain: 'Data engineering',
+    tagline: 'A jobs and visa-sponsor database rebuilt without losing a record',
+    domain: 'Data collection',
     year: '2026',
     problem:
-      'Visa-sponsoring employers and the roles they post live in scattered sources that disagree with each other and change shape without warning. The hard part is not collecting the data — it is migrating it without losing it.',
+      'Employers that sponsor visas, and the jobs they post, are listed in scattered sources that disagree with each other and change format without warning. Collecting the data is the easy part. Restructuring it later without losing any is the hard part.',
     build: [
-      'A multi-source scraping pipeline landing into Supabase under source-constrained schema checks',
-      'A five-register sponsor schema with natural-key indexing, and foreign keys relaxed to ON DELETE SET NULL so a delisted sponsor prunes cleanly instead of cascading',
-      'Thirty-two migrations applied against a database with no migration ledger — every change probed for on the live schema first rather than trusted from a filename',
-      'Row-level security policies across the table set, with a documented backup and restore drill',
+      'Scrapers that pull from several sources into Supabase, with checks that reject records in the wrong shape',
+      'A sponsor database built so that removing a sponsor clears its links cleanly instead of deleting everything attached to it',
+      'Thirty-two changes applied to a live database that kept no record of past changes, each one checked against the real database before it ran',
+      'Access rules on every table, plus a written and rehearsed backup and restore drill',
     ],
     result: [
-      '16,071 job postings carried intact through schema migration',
-      'Snapshot pruning made safe against sponsor delisting',
-      'Restore procedure verified against a fresh project, asserting policy count rather than row count — the check that actually catches a broken restore',
+      '16,071 job listings carried through the rebuild, none lost',
+      'Old snapshots can be cleared safely when a sponsor leaves the register',
+      'Restore tested on a fresh copy by checking the access rules came back, not only the rows. A restore that drops the rules looks fine until someone sees data they should not',
     ],
     stack: ['Supabase', 'PostgreSQL', 'Python', 'n8n', 'RLS', 'Management API'],
-    flow: ['Multi-source scrape', 'Normalise', 'Supabase load', 'Sponsor register', 'Snapshot prune'],
+    flow: ['Collect', 'Clean up', 'Load', 'Sponsor list', 'Clear old data'],
+  },
+]
+
+export type Platform = {
+  id: string
+  name: string
+  kind: string
+  url: string
+  host: string
+  shot: string
+  facts: string[]
+  stack: string[]
+}
+
+// Products with a live address, kept apart from the five automation systems.
+// No course, lab or customer counts here: they drift and nobody updates them.
+export const platforms: Platform[] = [
+  {
+    id: 'lms',
+    name: 'Cloudboosta LMS',
+    kind: 'Online course platform',
+    url: 'https://learn.cloudboosta.com',
+    host: 'learn.cloudboosta.com',
+    shot: '/platform-lms.webp',
+    facts: [
+      'Students join by invitation and sign in with an email link or Google',
+      'Hands-on labs with a short screen recording of each step, and progress saved as they go',
+      'Lessons open on the class schedule, and an admin view shows who is stuck',
+    ],
+    stack: ['Next.js', 'PostgreSQL', 'Docker', 'DigitalOcean'],
+  },
+  {
+    id: 'website',
+    name: 'Cloudboosta website',
+    kind: 'Company website',
+    url: 'https://www.cloudboosta.com',
+    host: 'www.cloudboosta.com',
+    shot: '/platform-website.webp',
+    facts: [
+      'Online assessments that score each lead before anyone gets on a call',
+      'Webinar sign-up with reminders sent at set times',
+      'Course enrolment and payment on the site',
+    ],
+    stack: ['Netlify', 'Supabase', 'n8n', 'Stripe'],
+  },
+  {
+    id: 'cloudoptics',
+    name: 'Cloudoptics',
+    kind: 'Cloud cost tool',
+    url: 'https://cloudoptics.cloudboosta.com',
+    host: 'cloudoptics.cloudboosta.com',
+    shot: '/platform-cloudoptics.webp',
+    facts: [
+      "Finds savings on African teams' AWS bills, with read-only access that cannot change anything",
+      'Each saving shows its risk and how to undo it, in US dollars and local currency',
+      "Each customer's data is walled off inside the database itself",
+    ],
+    stack: ['FastAPI', 'React', 'Postgres RLS', 'Astro'],
   },
 ]
 
@@ -188,58 +239,58 @@ export type Capability = {
 
 export const capabilities: Capability[] = [
   {
-    title: 'Infrastructure as Code',
-    summary: 'Environments defined in version control, reproducible from nothing.',
+    title: 'Infrastructure as code',
+    summary: 'Servers set up from written instructions, so they can be rebuilt exactly, from nothing.',
     evidence: [
-      'Authored a dynamic CloudFormation template that stands up a highly available WordPress environment from scratch — reused across several organisational use cases',
-      'Orchestrated a containerised application deployment onto AWS ECS through Terraform Cloud with CI/CD integrated end to end',
+      'Wrote a CloudFormation template that builds a WordPress setup able to survive a server failure, reused across several projects',
+      'Deployed a containerised app to AWS ECS through Terraform Cloud, with automatic releases built in from the start',
     ],
     tools: ['Terraform', 'Terraform Cloud', 'CloudFormation'],
   },
   {
-    title: 'CI/CD Pipelines',
-    summary: 'Commit to production without a human running a command.',
+    title: 'Automated releases (CI/CD)',
+    summary: 'New code goes live without anyone typing a command.',
     evidence: [
-      'Built an automated pipeline on Jenkins, ArgoCD, Kubernetes (EKS), Docker and GitHub that redeploys on every code change',
-      'Designed a CI/CD pipeline with Terraform, Jenkins and AWS automating provisioning, deployment and networking for a REST API',
-      'Delivered AWS CodePipeline, CodeBuild and CodeDeploy workflows for ECS and Fargate services',
+      'Built a pipeline on Jenkins, ArgoCD, Kubernetes (EKS), Docker and GitHub that redeploys on every code change',
+      'Designed a Terraform, Jenkins and AWS pipeline that sets up the servers, the network and each release for a REST API',
+      'Set up AWS CodePipeline, CodeBuild and CodeDeploy for services on ECS and Fargate',
     ],
     tools: ['Jenkins', 'ArgoCD', 'CodePipeline', 'CodeBuild', 'CodeDeploy', 'GitHub Actions'],
   },
   {
-    title: 'Containers & Orchestration',
-    summary: 'Workloads that scale sideways and heal themselves.',
+    title: 'Containers and Kubernetes',
+    summary: 'Apps that add capacity when traffic rises and restart themselves when they crash.',
     evidence: [
-      'Streamlined a Jenkins pipeline for Dockerised web application deployment with GitHub integration and Terraform-managed infrastructure',
-      'Automated build, test, deployment and update on AWS EKS, triggered by repository changes',
+      'Simplified a Jenkins pipeline that deploys Docker web apps from GitHub onto Terraform-managed servers',
+      'Automated build, test, release and update on AWS EKS, triggered by each change to the code',
     ],
     tools: ['Docker', 'Kubernetes', 'EKS', 'ECS', 'Fargate'],
   },
   {
-    title: 'Serverless & Event-Driven',
-    summary: 'Decoupled architecture that costs nothing when idle.',
+    title: 'Serverless systems',
+    summary: 'Systems that cost nothing while idle and stretch to meet a rush.',
     evidence: [
-      'Designed a serverless architecture on SNS, SQS and Lambda to improve system efficiency and scalability under variable load',
-      'Automated a deployment pipeline combining AWS CodePipeline with Lambda for release-time orchestration',
+      'Designed a serverless setup on SNS, SQS and Lambda that handles uneven traffic without extra servers standing by',
+      'Combined AWS CodePipeline with Lambda to run release steps automatically',
     ],
     tools: ['Lambda', 'SNS', 'SQS', 'API Gateway'],
   },
   {
-    title: 'Observability',
-    summary: 'Silent failure is the enemy. Everything reports.',
+    title: 'Monitoring',
+    summary: 'When something fails, someone hears about it.',
     evidence: [
-      'Integrated Prometheus and Grafana for real-time monitoring of a Kubernetes cluster, giving reliability and performance insight the pipeline previously lacked',
-      'Instrumented production automation so a failed run alerts rather than disappears',
+      'Added Prometheus and Grafana to a Kubernetes cluster, giving the team live reliability and performance figures they did not have before',
+      'Set alerts on live automations so a failed run sends a message instead of disappearing',
     ],
     tools: ['Prometheus', 'Grafana', 'CloudWatch'],
   },
   {
-    title: 'Cost & Delivery',
-    summary: 'Architecture decisions defended with numbers.',
+    title: 'Cost and speed',
+    summary: 'Spending decisions backed by numbers.',
     evidence: [
-      'Implemented AWS Budgets to track cost and resource consumption precisely across an account',
-      'Evaluated and selected infrastructure for a telehealth video conferencing platform, including a full comparative cost study',
-      'Served a static site globally through CloudFront for low-latency delivery to overseas users',
+      'Set up AWS Budgets to track cost and usage across an account',
+      'Compared and chose the infrastructure for a telehealth video platform, backed by a full cost study',
+      'Served a website worldwide through CloudFront so overseas visitors load it quickly',
     ],
     tools: ['AWS Budgets', 'CloudFront', 'Cost Explorer'],
   },
@@ -249,104 +300,104 @@ export const process = [
   {
     step: '01',
     title: 'Map',
-    body: 'Trace the process as it actually runs, not as the org chart describes it. Where do the hours go, where does it break, and which step is a person doing something a machine should never have asked them to do?',
+    body: 'I start with how the work is actually done, not how it is described. Where do the hours go, where does it break, and which steps is a person doing that a machine should be doing?',
   },
   {
     step: '02',
-    title: 'Model',
-    body: 'Design the data and the flow before touching a tool. The decision that matters most: what must be deterministic, and what may an LLM be trusted to judge. Getting that line wrong is what makes AI automation flaky.',
+    title: 'Plan',
+    body: 'I plan the data and the steps before choosing a tool. The most important decision is which steps must follow fixed rules and which can be left to AI judgement. Get that wrong and the automation behaves unpredictably.',
   },
   {
     step: '03',
     title: 'Build',
-    body: 'Smallest working path end to end first — one real record, all the way through — then widen. A narrow pipeline that completes beats a broad one that stalls at step four.',
+    body: 'I get one real record through the whole process first, then widen it. A small system that finishes the job is worth more than a big one that stalls halfway.',
   },
   {
     step: '04',
-    title: 'Instrument',
-    body: 'Logging, alerting and verification before launch. Every system I have inherited failed silently somewhere; every system I hand over reports its own failures loudly.',
+    title: 'Monitor',
+    body: 'Before launch I add logs, alerts and checks. Every system I have taken over from someone else was failing somewhere without telling anyone. Every system I hand over tells you when something goes wrong.',
   },
   {
     step: '05',
     title: 'Hand over',
-    body: 'Runbooks, dashboards and documentation, so the system belongs to the business rather than to me. If it needs me to keep running, it is not finished.',
+    body: 'You get written instructions, a dashboard and documentation, so the system belongs to your business and not to me. If it needs me to keep running, it is not finished.',
   },
 ] as const
 
 export const toolbelt = [
   {
-    group: 'Automation & AI',
+    group: 'Automation and AI',
     items: ['n8n', 'Claude', 'OpenAI', 'Gemini Live', 'Retell', 'LangChain-style tool routing', 'Webhooks'],
   },
   {
-    group: 'Cloud & Infrastructure',
+    group: 'Cloud and infrastructure',
     items: ['AWS', 'Terraform', 'CloudFormation', 'Docker', 'Kubernetes', 'EKS', 'ECS', 'Fargate', 'Lambda', 'Traefik'],
   },
   {
-    group: 'CI/CD & Observability',
+    group: 'Releases and monitoring',
     items: ['Jenkins', 'ArgoCD', 'GitHub Actions', 'CodePipeline', 'Prometheus', 'Grafana', 'CloudWatch'],
   },
   {
-    group: 'Data & Application',
+    group: 'Data and apps',
     items: ['Supabase', 'PostgreSQL', 'PL/pgSQL', 'Python', 'FastAPI', 'React', 'TypeScript', 'Next.js', 'Power BI'],
   },
 ] as const
 
 export const experience = [
   {
-    period: 'Oct 2021 — Present',
+    period: 'Oct 2021 – Present',
     role: 'Cloud DevOps Engineer',
     org: 'Cloudboosta Technology Solution',
     points: [
-      'Designed and delivered optimised CI/CD pipelines automating build, test and deployment across the organisation',
-      'Integrated AWS CodePipeline with Lambda, ECS and Terraform for hands-off release workflows',
-      'Built Jenkins and GitHub Actions pipelines deploying Dockerised applications to ECS with Terraform-managed infrastructure',
-      'Implemented AWS Budgets for precise cost and resource consumption tracking',
-      'Deployed a reusable CloudFormation template provisioning highly available WordPress environments on demand',
-      'Delivered the company static site globally via CloudFront for minimal latency to overseas users',
+      'Built release pipelines that build, test and deploy code across the organisation with no manual steps',
+      'Connected AWS CodePipeline with Lambda, ECS and Terraform so releases run hands-off',
+      'Built Jenkins and GitHub Actions pipelines that deploy Docker apps to ECS on Terraform-managed infrastructure',
+      'Set up AWS Budgets to track cost and usage closely',
+      'Created a reusable CloudFormation template that sets up a WordPress site able to survive a server failure, on demand',
+      'Served the company website worldwide through CloudFront so overseas visitors get fast load times',
     ],
   },
   {
-    period: 'Jun 2021 — Sep 2021',
+    period: 'Jun 2021 – Sep 2021',
     role: 'Power BI Developer',
     org: 'Coven Works',
     points: [
-      'Analysed a 13-year HR dataset to identify the primary driver of attrition and recommend the strongest recruitment source',
-      'Identified the most profitable sales channel, product and stores across a 35-country retail dataset',
-      'Surfaced products carrying an unsustainable cost of production from ten years of company data, raising overall profit',
-      'Pinpointed the city with the highest year-over-year sales growth across four cities and advised on replicating it',
+      'Analysed 13 years of HR data to find the main reason staff were leaving and the best source of new hires',
+      'Found the most profitable sales channel, product and stores in retail data from 35 countries',
+      'Used ten years of company data to find products that cost too much to make, which raised overall profit',
+      'Found which of four cities had the fastest year-on-year sales growth, and advised on repeating it elsewhere',
     ],
   },
   {
-    period: 'Sep 2015 — Oct 2019',
+    period: 'Sep 2015 – Oct 2019',
     role: 'Technical Operator',
     org: 'Nigeria Bottling Company (Coca-Cola Hellenic Group)',
     points: [
-      'Maintained production lines for optimum daily output across the Asejire, Benin and Lagos plants',
-      'Implemented and standardised Lean Manufacturing tools on the production lines',
-      'Planned and executed production flow sustaining a minimum 85% system line efficiency',
+      'Kept production lines at full daily output across the Asejire, Benin and Lagos plants',
+      'Introduced and standardised Lean Manufacturing tools on the production lines',
+      'Planned production flow to hold line efficiency at 85% or higher',
     ],
   },
 ] as const
 
 export const education = [
   {
-    qualification: 'MBA, Fintech & Blockchain',
+    qualification: 'MBA, Fintech and Blockchain',
     org: 'Nexford University',
   },
   {
-    qualification: 'B.Sc. Mechanical Engineering — Second Class (Upper)',
+    qualification: 'B.Sc. Mechanical Engineering, Second Class Upper',
     org: 'University of Ibadan, Nigeria',
   },
 ] as const
 
 export const certifications = [
-  { name: 'AWS Solutions Architect — Associate', status: 'Certified' },
-  { name: 'AWS Developer — Associate', status: 'Certified' },
-  { name: 'AWS DevOps Engineer — Professional', status: 'Certified' },
+  { name: 'AWS Solutions Architect, Associate', status: 'Certified' },
+  { name: 'AWS Developer, Associate', status: 'Certified' },
+  { name: 'AWS DevOps Engineer, Professional', status: 'Certified' },
 ] as const
 
 export const contact = {
-  heading: 'Let us talk about what should be running itself.',
-  body: 'Whether that is a cloud platform that needs proper pipelines, or a business process still being run by hand at 8am every morning — tell me what the work looks like and I will tell you honestly whether automation is the answer.',
+  heading: 'Tell me what is still being done by hand.',
+  body: 'Orders confirmed one by one on WhatsApp, leads nobody calls back, a weekly report someone builds from scratch, a cloud setup with no proper way to release changes. Describe how the work runs today and I will tell you honestly whether automation fixes it, and what it would cost.',
 } as const

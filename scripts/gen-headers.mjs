@@ -136,7 +136,8 @@ const headerRules = [
 
 const common = {
   $schema: 'https://openapi.vercel.sh/vercel.json',
-  cleanUrls: false,
+  // Serves work.html at /work, as Netlify does by default.
+  cleanUrls: true,
   trailingSlash: false,
   headers: headerRules,
 }

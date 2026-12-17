@@ -26,7 +26,7 @@ async function shoot(name, width, height, opts = {}) {
   page.on('pageerror', (e) => errors.push(`[${name}] pageerror: ${e.message}`))
   page.on('requestfailed', (r) => errors.push(`[${name}] failed: ${r.url()} ${r.failure()?.errorText}`))
 
-  await page.goto(URL, { waitUntil: 'networkidle', timeout: 60000 })
+  await page.goto(URL + (opts.path ?? ''), { waitUntil: 'networkidle', timeout: 60000 })
   if (opts.light) {
     await page.click('button[aria-label*="light theme"]').catch(() => {})
     await page.waitForTimeout(400)
@@ -64,14 +64,13 @@ async function shoot(name, width, height, opts = {}) {
   await page.close()
 }
 
-await shoot('d-hero', 1440, 900, { report: true })
-await shoot('d-full', 1440, 900, { full: true, report: true })
-await shoot('d-light-full', 1440, 900, { full: true, light: true, report: true })
-await shoot('d-work', 1440, 950, { expand: true })
-await shoot('d-cloud', 1440, 950, { scrollTo: '#cloud' })
-await shoot('d-process', 1440, 950, { scrollTo: '#process' })
-await shoot('d-contact', 1440, 950, { scrollTo: '#contact' })
-await shoot('m-full', 390, 844, { full: true, report: true })
+for (const path of ['', '/work', '/rates', '/about']) {
+  const name = path.slice(1) || 'home'
+  await shoot(`d-${name}`, 1440, 900, { path, full: true, report: true })
+  await shoot(`l-${name}`, 1440, 900, { path, full: true, light: true, report: true })
+  await shoot(`m-${name}`, 390, 844, { path, full: true, report: true })
+}
+await shoot('d-work-open', 1440, 950, { path: '/work', expand: true })
 
 console.log('\n=== ISSUES ===')
 console.log(errors.length ? [...new Set(errors)].join('\n') : 'none')

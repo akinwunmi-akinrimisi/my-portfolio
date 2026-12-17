@@ -5,8 +5,8 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# NO SPA catch-all. This is a single page with in-page anchors, not client-side
-# routing, so a `/*  ->  /index.html  200` rule would make every URL on the domain
+# NO SPA catch-all. The pages are real files (work.html is served at /work), not
+# client-side routes, so a `/*  ->  /index.html  200` rule would make every URL on the domain
 # return the full site with status 200 — soft 404s that Google flags as a quality
 # problem and that waste crawl budget. Unknown paths must 404 properly, which
 # Netlify does automatically using 404.html.

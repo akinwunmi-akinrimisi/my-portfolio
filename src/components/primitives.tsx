@@ -4,19 +4,22 @@ export function SectionHeading({
   eyebrow,
   title,
   lead,
+  as: Heading = 'h2',
 }: {
   eyebrow: string
   title: ReactNode
   lead?: string
+  /** 'h1' when this opens a page. */
+  as?: 'h1' | 'h2'
 }) {
   return (
     <header className="max-w-3xl">
       <p className="reveal reveal-left font-mono text-xs tracking-[0.22em] uppercase gradient-text font-medium">
         {eyebrow}
       </p>
-      <h2 className="reveal reveal-wipe mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08]">
+      <Heading className="reveal reveal-wipe mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08]">
         <span className="wipe-inner">{title}</span>
-      </h2>
+      </Heading>
       {lead && (
         <p className="reveal mt-5 text-base sm:text-lg text-secondary leading-relaxed">{lead}</p>
       )}
@@ -74,6 +77,19 @@ export function ArrowIcon({ className = '' }: { className?: string }) {
         stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function ChatIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+      <path
+        d="M20 11.5a8 8 0 0 1-11.8 7L4 19.5l1.1-4A8 8 0 1 1 20 11.5Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
         strokeLinejoin="round"
       />
     </svg>

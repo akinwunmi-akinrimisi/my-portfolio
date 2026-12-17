@@ -28,7 +28,7 @@ export function Cloud() {
               The engineering <span className="gradient-text">underneath</span> the automation
             </>
           }
-          lead="Automation is only as trustworthy as the infrastructure carrying it. Five years of AWS, infrastructure as code and CI/CD is what lets me promise a workflow will still be running next quarter."
+          lead="An automation is only as reliable as the servers it runs on. Five years of building on AWS is why I can promise a workflow will still be running next quarter."
         />
 
         <div className="spread-grid mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

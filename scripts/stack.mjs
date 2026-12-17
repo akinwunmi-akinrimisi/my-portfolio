@@ -14,7 +14,7 @@ const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1280, height: 860 } })
 const errors = []
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
-await page.goto(TARGET, { waitUntil: 'networkidle' })
+await page.goto(TARGET + '/work', { waitUntil: 'networkidle' })
 await page.addStyleTag({ content: 'html{scroll-behavior:auto !important}' })
 
 let failures = 0
@@ -113,7 +113,7 @@ for (const [w, h, name] of [
   [360, 800, 'small phone'],
 ]) {
   const p = await browser.newPage({ viewport: { width: w, height: h } })
-  await p.goto(TARGET, { waitUntil: 'networkidle' })
+  await p.goto(TARGET + '/work', { waitUntil: 'networkidle' })
   await p.addStyleTag({ content: 'html{scroll-behavior:auto !important}' })
 
   const meta = await p.evaluate(() => {
@@ -162,7 +162,7 @@ for (const [w, h, name] of [
 
 /* ------------------------------------------------------------- portrait -- */
 
-await scrollTo(0)
+await page.goto(TARGET, { waitUntil: 'networkidle' })
 const blob = await page.$eval('.photo-inner', (e) => getComputedStyle(e).borderRadius)
 check('portrait uses the organic blob mask', !/^0px/.test(blob) && blob.includes('%'), blob.slice(0, 46))
 

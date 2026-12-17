@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     {
@@ -12,7 +12,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-PMmZ0q3cmU2MqMOrOobMW9aeaZ2RQD8LpK6LccMqDYM=' 'sha256-sYShU4VaUPbiuXnPv3cBRN8yuUs10jFSFYDysyhwLGA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-OitxIUmiYR7kQSWEcDJKaJ3URae2em4Ke/rRMFiqboI=' 'sha256-sYShU4VaUPbiuXnPv3cBRN8yuUs10jFSFYDysyhwLGA=' 'sha256-5J/82Vg4eBZ4UuWDYCIC5mJYXNHW8YBe4gcWN5qM8ZA=' 'sha256-rqrHZ7NZgFOo11f5K3CZGdpMYStl46busE0szOvUxMA=' 'sha256-+3l2gTBnXIx3AfyOLsZmGzjn0w70/rOJMs7+6vscIxc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",

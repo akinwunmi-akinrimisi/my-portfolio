@@ -1,5 +1,6 @@
 /**
- * Bakes the rendered app into dist/index.html.
+ * Writes one HTML file per entry in src/pages.json, each with its own title,
+ * description and canonical, and bakes the rendered page into it.
  *
  * Why: a Vite SPA ships `<div id="root"></div>` and nothing else. Googlebot does
  * execute JavaScript, but rendering is a deferred second pass, and most other
@@ -20,6 +21,49 @@ import { extname, join, normalize } from 'node:path'
 
 const DIST = new URL('../dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
 const PORT = 4399
+const ORIGIN = 'https://akinwunmi-akinrimisi.netlify.app'
+const PAGES = JSON.parse(await readFile(new URL('../src/pages.json', import.meta.url), 'utf8'))
+
+/*
+ * Page shells first, before any browser is needed, so every address exists even
+ * on a machine that cannot prerender. Each replacement must match exactly once:
+ * a silent miss would publish four pages all claiming to be the home page.
+ */
+const JSON_LD = /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const template = await readFile(join(DIST, 'index.html'), 'utf8')
+
+for (const p of PAGES) {
+  if (p.key === 'home') continue
+  const url = ORIGIN + p.path
+  let html = template
+  const set = (pattern, value) => {
+    const hits = html.match(new RegExp(pattern.source, 'g')) ?? []
+    if (hits.length !== 1) throw new Error(`${p.file}: ${pattern} matched ${hits.length} times`)
+    html = html.replace(pattern, (_, before, _old, after) => before + value + after)
+  }
+  set(/(<title>)([^<]*)(<\/title>)/, esc(p.title))
+  set(/(name="description"\s+content=")([^"]*)(")/, esc(p.description))
+  set(/(rel="canonical" href=")([^"]*)(")/, url)
+  set(/(property="og:title" content=")([^"]*)(")/, esc(p.title))
+  set(/(property="og:description"\s+content=")([^"]*)(")/, esc(p.description))
+  set(/(property="og:url" content=")([^"]*)(")/, url)
+  set(/(name="twitter:title" content=")([^"]*)(")/, esc(p.title))
+  set(/(name="twitter:description"\s+content=")([^"]*)(")/, esc(p.description))
+
+  // The person and the site are the same on every page; only the page node differs.
+  const data = JSON.parse(template.match(JSON_LD)[2])
+  const node = data['@graph'].find((n) => n['@type'] === 'ProfilePage')
+  Object.assign(node, { '@id': `${url}#page`, url, name: p.title })
+  if (p.key !== 'about') {
+    node['@type'] = 'WebPage'
+    node.about = node.mainEntity
+    delete node.mainEntity
+  }
+  set(JSON_LD, JSON.stringify(data))
+
+  await writeFile(join(DIST, p.file), html, 'utf8')
+}
 
 const TYPES = {
   '.html': 'text/html',
@@ -36,7 +80,8 @@ const TYPES = {
 
 const server = createServer(async (req, res) => {
   const url = decodeURIComponent((req.url || '/').split('?')[0])
-  const rel = url === '/' ? 'index.html' : normalize(url).replace(/^[/\\]+/, '')
+  const known = PAGES.find((p) => p.path === url)
+  const rel = known ? known.file : normalize(url).replace(/^[/\\]+/, '')
   const file = join(DIST, rel)
   if (!existsSync(file)) {
     res.writeHead(404)
@@ -68,46 +113,53 @@ try {
   process.exit(0)
 }
 
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
-const errors = []
-page.on('pageerror', (e) => errors.push(e.message))
+for (const p of PAGES) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
 
-await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'networkidle' })
-await page.waitForSelector('#root h1', { timeout: 30000 })
+  await page.goto(`http://localhost:${PORT}${p.path}`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('#root h1', { timeout: 30000 })
 
-// Mark every reveal as visible in the baked markup. A crawler that does execute
-// JS but bails before IntersectionObserver fires would otherwise index a page of
-// elements sitting at opacity 0.
-await page.evaluate(() => {
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'))
-  document.querySelectorAll('[style*="transition-delay"]').forEach((el) => {
-    el.style.transitionDelay = ''
+  // Mark every reveal as visible in the baked markup. A crawler that does execute
+  // JS but bails before IntersectionObserver fires would otherwise index a page of
+  // elements sitting at opacity 0.
+  await page.evaluate(() => {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'))
+    document.querySelectorAll('[style*="transition-delay"]').forEach((el) => {
+      el.style.transitionDelay = ''
+    })
   })
-})
 
-const rendered = await page.evaluate(() => document.getElementById('root').innerHTML)
-const textLength = await page.evaluate(() => document.getElementById('root').innerText.length)
+  const { rendered, textLength } = await page.evaluate(() => {
+    const root = document.getElementById('root')
+    return { rendered: root.innerHTML, textLength: root.innerText.length }
+  })
+  await page.close()
 
-if (errors.length) {
-  console.error('Page errors during prerender:\n  ' + errors.join('\n  '))
-  process.exitCode = 1
-}
-if (textLength < 2000) {
-  console.error(`Prerender produced only ${textLength} characters of text — refusing to write.`)
-  process.exitCode = 1
-} else {
-  const indexPath = join(DIST, 'index.html')
-  const html = await readFile(indexPath, 'utf8')
-  const out = html.replace('<div id="root"></div>', `<div id="root">${rendered}</div>`)
-
-  if (out === html) {
-    console.error('Could not find <div id="root"></div> to inject into.')
+  if (errors.length) {
+    console.error(`Page errors during prerender of ${p.path}:\n  ` + errors.join('\n  '))
     process.exitCode = 1
-  } else {
-    await writeFile(indexPath, out, 'utf8')
-    console.log(`Prerendered ${textLength.toLocaleString()} characters of text into dist/index.html`)
-    console.log(`index.html: ${(html.length / 1024).toFixed(1)} KB -> ${(out.length / 1024).toFixed(1)} KB`)
   }
+  if (textLength < 1500) {
+    console.error(`${p.path} produced only ${textLength} characters of text — refusing to write.`)
+    process.exitCode = 1
+    continue
+  }
+
+  const file = join(DIST, p.file)
+  const html = await readFile(file, 'utf8')
+  // A function, so a "$" in the page text is not read as a replacement pattern.
+  const out = html.replace('<div id="root"></div>', () => `<div id="root">${rendered}</div>`)
+  if (out === html) {
+    console.error(`${p.file}: could not find <div id="root"></div> to inject into.`)
+    process.exitCode = 1
+    continue
+  }
+  await writeFile(file, out, 'utf8')
+  console.log(
+    `${p.file}: ${textLength.toLocaleString()} characters, ${(out.length / 1024).toFixed(1)} KB`,
+  )
 }
 
 await browser.close()

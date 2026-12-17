@@ -131,10 +131,10 @@ export function Work() {
           eyebrow="Automation work"
           title={
             <>
-              Five systems that replaced <span className="gradient-text">recurring human work</span>
+              Five systems that took over <span className="gradient-text">repetitive work</span>
             </>
           }
-          lead="Each of these started as something a person did on a schedule. Every one now runs unattended, reports its own failures, and is documented well enough that it does not need me."
+          lead="Each one started as a job someone did by hand on a schedule. Each one now runs on its own, alerts someone when it fails, and is written up well enough that the business does not need me to keep it going."
         />
 
         <div className="stack mt-14">

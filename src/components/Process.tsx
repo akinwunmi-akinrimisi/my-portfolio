@@ -7,16 +7,16 @@ export function Process() {
   const { ref: spineRef, progress: spineProgress } = useSectionProgress<HTMLOListElement>()
 
   return (
-    <section ref={ref} id="process" className="relative py-24 sm:py-32">
+    <section ref={ref} id="process" className="relative py-24 sm:py-32 bg-sunken border-t border-subtle">
       <div className="shell">
         <SectionHeading
           eyebrow="How I build"
           title={
             <>
-              Five steps, and the fifth is the one <span className="gradient-text">most people skip</span>
+              Five steps, and most people <span className="gradient-text">skip the last one</span>
             </>
           }
-          lead="Most automation fails not because the build was wrong but because nobody instrumented it and nobody documented it. This is the order I work in, every time."
+          lead="When automation fails, the usual cause is that nobody set up alerts and nobody wrote down how it works. This is the order I work in on every project."
         />
 
         <ol ref={spineRef} className="mt-14 relative">

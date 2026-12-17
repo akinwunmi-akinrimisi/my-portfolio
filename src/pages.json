@@ -1,0 +1,34 @@
+[
+  {
+    "key": "home",
+    "path": "/",
+    "file": "index.html",
+    "label": "Home",
+    "title": "Akinwunmi Akinrimisi | Business automation and cloud engineering, Lagos",
+    "description": "Online stores, WhatsApp and phone agents, and automations that answer customers, take payment and follow up on their own. AWS certified, Lagos."
+  },
+  {
+    "key": "work",
+    "path": "/work",
+    "file": "work.html",
+    "label": "Work",
+    "title": "Work: live platforms and automation systems | Akinwunmi Akinrimisi",
+    "description": "Three live platforms you can visit, including an AWS cost tool and a course platform, and five systems that took over work people did by hand."
+  },
+  {
+    "key": "rates",
+    "path": "/rates",
+    "file": "rates.html",
+    "label": "Rates",
+    "title": "Rates: online stores and business automation | Akinwunmi Akinrimisi",
+    "description": "Prices in naira for online stores and business automation: what each package includes, how long it takes, how payment works and how a project runs."
+  },
+  {
+    "key": "about",
+    "path": "/about",
+    "file": "about.html",
+    "label": "About",
+    "title": "About: experience, AWS certifications and CV | Akinwunmi Akinrimisi",
+    "description": "AWS certified Cloud DevOps engineer in Lagos. Cloud infrastructure, automated releases, monitoring, work history, certifications and CV."
+  }
+]

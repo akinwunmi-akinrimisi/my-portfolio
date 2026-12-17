@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { nav, profile } from '../content'
-import { useActiveSection, useScrolled, useScrollProgress, useTheme } from '../hooks'
-
-const SECTION_IDS = nav.map((n) => n.href.slice(1))
+import { profile } from '../content'
+import { useScrolled, useScrollProgress, useTheme } from '../hooks'
+import { navItems, type PageKey } from '../pages'
+import { whatsappLink } from '../rates'
+import { ChatIcon } from './primitives'
 
 function SunIcon() {
   return (
@@ -32,10 +33,9 @@ function MoonIcon() {
   )
 }
 
-export function Nav() {
+export function Nav({ page }: { page: PageKey }) {
   const scrolled = useScrolled()
   const progress = useScrollProgress()
-  const active = useActiveSection(SECTION_IDS)
   const { isDark, toggle } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -51,12 +51,12 @@ export function Nav() {
     >
       <nav className="shell flex items-center justify-between h-16 sm:h-[4.5rem]" aria-label="Primary">
         <a
-          href="#top"
+          href="/"
           className="flex items-center gap-2.5 group shrink-0 h-11"
-          aria-label={`${profile.name} — back to top`}
+          aria-label={`${profile.name}, home page`}
         >
           <span
-            className="grid place-items-center w-10 h-10 rounded-[11px] font-display font-bold text-[13px] text-ink-950 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+            className="grid place-items-center w-10 h-10 rounded-[11px] font-display font-bold text-[13px] text-on-accent transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
             style={{
               background: 'linear-gradient(135deg, var(--accent-1), var(--accent-2))',
             }}
@@ -69,14 +69,15 @@ export function Nav() {
         </a>
 
         <div className="hidden md:flex items-center gap-1">
-          {nav.map((item) => {
-            const isActive = active === item.href.slice(1)
+          {navItems.map((item) => {
+            const isActive = page === item.key
             return (
               <a
-                key={item.href}
-                href={item.href}
+                key={item.key}
+                href={item.path}
+                aria-current={isActive ? 'page' : undefined}
                 className="relative flex items-center h-11 px-3.5 text-sm font-medium transition-colors duration-300 hover:text-[var(--text-primary)]"
-                style={{ color: isActive ? 'var(--text-primary)' : 'var(--text-muted)' }}
+                style={{ color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)' }}
               >
                 {item.label}
                 <span
@@ -99,20 +100,16 @@ export function Nav() {
           </button>
 
           <a
-            href={profile.cv}
-            download
-            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-strong px-3.5 h-11 text-sm font-medium transition-all duration-300 hover:border-[var(--accent-1)] hover:-translate-y-0.5"
+            href={whatsappLink()}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label="Start a conversation on WhatsApp (opens in a new tab)"
+            className="inline-flex items-center gap-2 rounded-lg px-3.5 h-11 text-sm font-medium text-on-accent transition-transform duration-300 hover:-translate-y-0.5"
+            style={{ background: 'linear-gradient(120deg, var(--accent-1), var(--accent-2))' }}
           >
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path
-                d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M2.5 12.5v1h11v-1"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            CV
+            <ChatIcon />
+            <span className="lg:hidden">Chat</span>
+            <span className="hidden lg:inline">Start a conversation</span>
           </a>
 
           <button
@@ -156,10 +153,10 @@ export function Nav() {
           style={{ backgroundColor: 'var(--nav-bg)', backdropFilter: 'blur(14px)' }}
         >
           <div className="shell py-3 flex flex-col">
-            {nav.map((item) => (
+            {navItems.map((item) => (
               <a
-                key={item.href}
-                href={item.href}
+                key={item.key}
+                href={item.path}
                 onClick={() => setMenuOpen(false)}
                 className="flex items-center min-h-11 py-2.5 text-sm font-medium text-secondary transition-colors duration-300 hover:text-[var(--text-primary)]"
               >

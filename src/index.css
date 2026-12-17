@@ -8,8 +8,6 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --color-ink-950: #0a0806;
-
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -32,6 +30,7 @@
      small uppercase eyebrows, so a lighter second stop would fail AA there. */
   --accent-1: #b45309;
   --accent-2: #9a3412;
+  --on-accent: #ffffff;
   --glow-a: rgb(245 165 36 / 0.18);
   --glow-b: rgb(217 119 6 / 0.12);
   --grid-dot: rgb(26 20 16 / 0.08);
@@ -50,6 +49,7 @@
   --text-muted: #7c7264;
   --accent-1: #f5a524;
   --accent-2: #ffd166;
+  --on-accent: #0a0806;
   --glow-a: rgb(245 165 36 / 0.16);
   --glow-b: rgb(255 209 102 / 0.1);
   --grid-dot: rgb(214 197 170 / 0.1);
@@ -112,6 +112,9 @@
 @layer utilities {
   .text-secondary {
     color: var(--text-secondary);
+  }
+  .text-on-accent {
+    color: var(--on-accent);
   }
   .text-muted {
     color: var(--text-muted);
@@ -240,6 +243,70 @@
     background-color: var(--surface-raised);
     border: 1px solid var(--border-subtle);
     border-radius: 1rem;
+  }
+
+  /*
+   * Rate card "metro line". One line runs through the tiers: across the top of
+   * the row when the cards sit side by side, down the left edge when they
+   * stack. Each segment bridges the 1.75rem grid gap to the next stop.
+   */
+  .metro {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .metro-stop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .metro-stop::before {
+    content: '';
+    position: absolute;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    left: 1.9rem;
+    top: 100%;
+    width: 2px;
+    height: 1.75rem;
+  }
+
+  .metro-stop:last-child::before {
+    display: none;
+  }
+
+  .metro-node {
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background-color: var(--surface);
+    border: 3px solid var(--accent-1);
+  }
+
+  @media (min-width: 64rem) {
+    .metro {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .metro-stop::before,
+    .metro-stop:last-child::before {
+      display: block;
+      left: 0;
+      top: -1.125rem;
+      width: calc(100% + 1.75rem);
+      height: 2px;
+    }
+
+    .metro-stop:last-child::before {
+      width: 100%;
+    }
+
+    .metro-node {
+      top: -1.5625rem;
+    }
   }
 
   /*
@@ -375,8 +442,7 @@
     transition:
       opacity 0.95s var(--ease-out-expo),
       transform 0.95s var(--ease-out-expo),
-      filter 0.95s var(--ease-out-expo),
-      clip-path 1.1s var(--ease-out-expo);
+      filter 0.95s var(--ease-out-expo);
   }
 
   /*
@@ -423,7 +489,6 @@
     opacity: 1;
     transform: none;
     filter: blur(0);
-    clip-path: inset(0 0 0 0);
   }
 
   /*

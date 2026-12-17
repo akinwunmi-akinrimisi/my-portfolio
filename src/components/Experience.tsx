@@ -15,7 +15,7 @@ export function Experience() {
               From production lines to <span className="gradient-text">production pipelines</span>
             </>
           }
-          lead="I started out keeping Coca-Cola bottling lines at 85% efficiency. The instinct is the same one I bring to software: find the step that keeps stopping, and engineer it so it cannot."
+          lead="I started out keeping Coca-Cola bottling lines running at 85% efficiency. I bring the same habit to software: find the step that keeps stopping, and fix it so it cannot stop again."
         />
 
         <div className="mt-14 space-y-10">

@@ -25,7 +25,7 @@ const check = (label, ok, detail) => {
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
 const errors = []
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
-await page.goto(TARGET, { waitUntil: 'networkidle' })
+await page.goto(TARGET + '/about', { waitUntil: 'networkidle' })
 await page.addStyleTag({ content: 'html{scroll-behavior:auto !important}' })
 
 const groupRows = (sel) =>
@@ -144,7 +144,7 @@ check('re-gathers when scrolled back up', sep(again) <= 4, `separation ${sep(aga
 
 /* Two-column layout has no centre card, so nothing may be displaced. */
 const narrow = await browser.newPage({ viewport: { width: 820, height: 900 } })
-await narrow.goto(TARGET, { waitUntil: 'networkidle' })
+await narrow.goto(TARGET + '/about', { waitUntil: 'networkidle' })
 await narrow.addStyleTag({ content: 'html{scroll-behavior:auto !important}' })
 await narrow.evaluate(() => document.querySelector('#cloud').scrollIntoView({ behavior: 'instant' }))
 await narrow.waitForTimeout(400)

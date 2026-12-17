@@ -33,6 +33,9 @@ function ChipIcon({ name }: { name: string }) {
  * canvas so the photo reads as part of the palette rather than a rectangle
  * dropped onto it.
  *
+ * Below lg both labels sit under the chin: the portrait is narrow there, and a
+ * label at the top would cover the face.
+ *
  * `object-position` sits above centre on purpose: the blob is widest across
  * the middle, so a centred crop clips the top of the head as the shape morphs.
  */
@@ -56,14 +59,14 @@ export function Portrait() {
           <picture>
             <source
               type="image/webp"
-              srcSet={`${profile.photo.webp640} 640w, ${profile.photo.webp960} 960w, ${profile.photo.webp1280} 1280w`}
+              srcSet={`${profile.photo.webp480} 480w, ${profile.photo.webp640} 640w`}
               sizes="(min-width: 1024px) 26rem, (min-width: 640px) 18rem, 15.5rem"
             />
             <img
               src={profile.photo.jpg}
               alt={`${profile.name}, ${profile.role}`}
-              width={1122}
-              height={1402}
+              width={640}
+              height={800}
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -84,7 +87,7 @@ export function Portrait() {
         </div>
       </div>
 
-      <div className="fchip fchip-a -left-2 top-8 sm:-left-6 sm:top-12">
+      <div className="fchip fchip-a -left-2 top-[58%] lg:-left-6 lg:top-12">
         <ChipIcon name={chipA.icon} />
         <span className="leading-tight">
           <span className="block font-mono text-[11px] tracking-[0.16em] uppercase text-muted">
@@ -94,7 +97,7 @@ export function Portrait() {
         </span>
       </div>
 
-      <div className="fchip fchip-b -right-2 bottom-10 sm:-right-6 sm:bottom-14">
+      <div className="fchip fchip-b -right-2 bottom-4 lg:-right-6 lg:bottom-14">
         <ChipIcon name={chipB.icon} />
         <span className="leading-tight">
           <span className="block font-mono text-[11px] tracking-[0.16em] uppercase text-muted">

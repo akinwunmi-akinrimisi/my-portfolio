@@ -1,6 +1,8 @@
 import { contact, profile } from '../content'
 import { useReveal } from '../hooks'
-import { ArrowIcon } from './primitives'
+import { navItems } from '../pages'
+import { whatsappLink } from '../rates'
+import { ChatIcon } from './primitives'
 
 const links = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
@@ -33,15 +35,23 @@ export function Contact() {
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
-              href={`mailto:${profile.email}`}
-              className="group inline-flex items-center gap-2 rounded-xl px-5 h-12 font-medium text-ink-950 transition-transform duration-300 hover:-translate-y-0.5"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-2 rounded-xl px-5 h-12 font-medium text-on-accent transition-transform duration-300 hover:-translate-y-0.5"
               style={{
                 background:
                   'linear-gradient(120deg, var(--accent-1), var(--accent-2))',
               }}
             >
+              <ChatIcon />
+              Message me on WhatsApp
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-2 rounded-xl border border-strong px-5 h-12 font-medium transition-colors duration-300 hover:border-[var(--accent-1)]"
+            >
               Email me
-              <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <a
               href={profile.linkedin}
@@ -88,8 +98,26 @@ export function Footer() {
         <p className="font-mono text-[11px] text-muted">
           Built with React and Tailwind. Deployed on Netlify.
         </p>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
+          {navItems.map((item) => (
+            <a
+              key={item.key}
+              href={item.path}
+              className="inline-flex items-center min-h-11 text-sm text-secondary transition-colors duration-300 hover:text-[var(--accent-1)]"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={profile.cv}
+            download
+            className="inline-flex items-center min-h-11 text-sm text-secondary transition-colors duration-300 hover:text-[var(--accent-1)]"
+          >
+            Download CV
+          </a>
+        </nav>
         <a
-          href="#top"
+          href="#main"
           className="inline-flex items-center min-h-11 py-2 font-mono text-[11.5px] text-muted transition-colors duration-300 hover:text-[var(--accent-1)]"
         >
           Back to top ↑

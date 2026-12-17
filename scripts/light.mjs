@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 const OUT='./shots'
 const b=await chromium.launch()
 const p=await b.newPage({viewport:{width:1440,height:900},deviceScaleFactor:2})
-await p.goto(process.env.TARGET || 'http://localhost:4321',{waitUntil:'networkidle'})
+await p.goto((process.env.TARGET || 'http://localhost:4321') + '/about',{waitUntil:'networkidle'})
 await p.click('button[aria-label*="light theme"]'); await p.waitForTimeout(500)
 await p.addStyleTag({content:'html{scroll-behavior:auto !important}'})
 await p.evaluate(async()=>{const s=window.innerHeight*0.5;for(let y=0;y<document.body.scrollHeight;y+=s){window.scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,180))}})

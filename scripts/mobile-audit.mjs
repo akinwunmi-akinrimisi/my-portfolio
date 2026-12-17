@@ -11,6 +11,7 @@ const VIEWPORTS = [
   ['Tablet', 768, 1024],
 ]
 
+for (const path of ['/', '/work', '/rates', '/about'])
 for (const [name, width, height] of VIEWPORTS) {
   const page = await browser.newPage({
     viewport: { width, height },
@@ -20,7 +21,7 @@ for (const [name, width, height] of VIEWPORTS) {
   })
   const errs = []
   page.on('pageerror', (e) => errs.push(e.message))
-  await page.goto(URL, { waitUntil: 'networkidle' })
+  await page.goto(URL + path, { waitUntil: 'networkidle' })
   await page.addStyleTag({ content: 'html{scroll-behavior:auto !important}' })
   await page.evaluate(async () => {
     const step = window.innerHeight * 0.5
@@ -87,7 +88,7 @@ for (const [name, width, height] of VIEWPORTS) {
   }, width)
 
   const uniq = (a) => [...new Set(a)]
-  console.log(`\n### ${name} (${width}x${height})`)
+  console.log(`\n### ${path} ${name} (${width}x${height})`)
   console.log('  overflow  :', uniq(report.overflow).slice(0, 6).join(' | ') || 'none')
   console.log('  small tap :', uniq(report.smallTap).slice(0, 8).join(' | ') || 'none')
   console.log('  small text:', uniq(report.smallText).slice(0, 6).join(' | ') || 'none')

@@ -1,18 +1,24 @@
+"""Portrait variants, Open Graph card and platform screenshots.
+
+SRC is the 640x800 crop made by portrait.py; SHOTS is the folder written by
+platform-shots.mjs (skipped when unset).
+"""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-SRC = os.environ.get('SRC', '../akin.png')
+SRC = os.environ['SRC']
 PUB = os.environ.get('PUB', '../public')
 
 im = Image.open(SRC).convert('RGB')
 
 # Responsive portrait variants for the hero.
-for w in (640, 960, 1280):
+# The source is 640 wide, so nothing larger is generated.
+for w in (480, 640):
     h = round(im.height * w / im.width)
     r = im.resize((w, h), Image.LANCZOS)
-    r.save(f'{PUB}/akin-{w}.webp', 'WEBP', quality=82, method=6)
-    if w == 960:
-        r.save(f'{PUB}/akin-960.jpg', 'JPEG', quality=84, optimize=True, progressive=True)
+    r.save(f'{PUB}/portrait-{w}.webp', 'WEBP', quality=82, method=6)
+    if w == 640:
+        r.save(f'{PUB}/portrait-640.jpg', 'JPEG', quality=84, optimize=True, progressive=True)
 
 # --- Open Graph card: 1200x630, portrait on the right, text on the left. ---
 OG_W, OG_H = 1200, 630
@@ -73,6 +79,13 @@ d.text((70, 470), 'AWS  ·  Terraform  ·  n8n  ·  Kubernetes  ·  Supabase',
 d.text((70, 512), 'akinwunmi-akinrimisi.netlify.app', font=font(21), fill=(245, 165, 36))
 
 og.save(f'{PUB}/og-image.jpg', 'JPEG', quality=88, optimize=True, progressive=True)
+
+SHOTS = os.environ.get('SHOTS')
+if SHOTS:
+    for name in ('lms', 'website', 'cloudoptics'):
+        s = Image.open(f'{SHOTS}/platform-{name}.png').convert('RGB')
+        s.resize((960, 600), Image.LANCZOS).save(
+            f'{PUB}/platform-{name}.webp', 'WEBP', quality=80, method=6)
 
 for f in sorted(os.listdir(PUB)):
     p = f'{PUB}/{f}'

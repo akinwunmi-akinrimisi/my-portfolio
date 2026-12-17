@@ -15,10 +15,14 @@ const HOSTS = process.argv.slice(2).length
       'https://my-portfolio-tau-ten-zyq6uxser0.vercel.app',
     ]
 
-const MIN_BYTES = 60_000
+const PATHS = ['/', '/work', '/rates', '/about']
+const MIN_BYTES = 20_000
+const titles = new Map()
 let failures = 0
 
-for (const host of HOSTS) {
+for (const origin of HOSTS)
+for (const path of PATHS) {
+  const host = origin + path
   let html = ''
   let status = 0
   try {
@@ -33,12 +37,18 @@ for (const host of HOSTS) {
 
   const emptyRoot = /<div id="root">\s*<\/div>/.test(html)
   const bytes = html.length
-  const ok = status === 200 && !emptyRoot && bytes >= MIN_BYTES
+  // Two paths with one title means the host answers every address with the same
+  // file, which a status check alone would call healthy.
+  const title = html.match(/<title>([^<]*)/)?.[1] ?? ''
+  const clash = titles.get(origin + title)
+  titles.set(origin + title, path)
+  const ok = status === 200 && !emptyRoot && bytes >= MIN_BYTES && title !== '' && !clash
 
   console.log(
     `${ok ? 'PASS' : 'FAIL'}  ${host}\n` +
       `        status ${status} · ${bytes.toLocaleString()} bytes · ` +
-      `#root ${emptyRoot ? 'EMPTY — not prerendered' : 'contains baked markup'}`,
+      `#root ${emptyRoot ? 'EMPTY — not prerendered' : 'contains baked markup'}` +
+      (clash ? ` · SAME TITLE as ${clash}` : ''),
   )
   if (!ok) failures += 1
 }

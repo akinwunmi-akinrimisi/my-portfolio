@@ -1,5 +1,6 @@
 import { profile } from '../content'
-import { ArrowIcon } from './primitives'
+import { whatsappLink } from '../rates'
+import { ArrowIcon, ChatIcon } from './primitives'
 import { Portrait } from './Portrait'
 import { WorkflowCanvas } from './WorkflowCanvas'
 
@@ -76,20 +77,24 @@ export function Hero() {
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
-              href="#work"
-              className="group inline-flex items-center gap-2 rounded-xl px-5 h-12 font-medium text-ink-950 transition-transform duration-300 hover:-translate-y-0.5"
+              href="/work"
+              className="group inline-flex items-center gap-2 rounded-xl px-5 h-12 font-medium text-on-accent transition-transform duration-300 hover:-translate-y-0.5"
               style={{
                 background:
                   'linear-gradient(120deg, var(--accent-1), var(--accent-2))',
               }}
             >
-              See the work
+              See what I have built
               <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <a
-              href={`mailto:${profile.email}`}
+              href={whatsappLink()}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="Start a conversation on WhatsApp (opens in a new tab)"
               className="inline-flex items-center gap-2 rounded-xl border border-strong px-5 h-12 font-medium transition-colors duration-300 hover:border-[var(--accent-1)]"
             >
+              <ChatIcon />
               Start a conversation
             </a>
           </div>

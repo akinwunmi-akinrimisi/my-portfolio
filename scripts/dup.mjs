@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 const b=await chromium.launch()
 const p=await b.newPage({viewport:{width:1440,height:900}})
 const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>m.type()==='error'&&errs.push(m.text()))
-await p.goto(process.env.TARGET||'http://localhost:4321',{waitUntil:'networkidle'})
+await p.goto((process.env.TARGET||'http://localhost:4321')+'/work',{waitUntil:'networkidle'})
 await p.waitForTimeout(1500)
 console.log(await p.evaluate(()=>({
   h1count: document.querySelectorAll('h1').length,

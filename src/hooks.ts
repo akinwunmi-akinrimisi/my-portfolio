@@ -442,44 +442,25 @@ export function useScrolled(offset = 24) {
   return scrolled
 }
 
-/** Tracks which section anchor is currently in view, for nav highlighting. */
-export function useActiveSection(ids: readonly string[]) {
-  const [active, setActive] = useState<string>('')
-
+/**
+ * Lands on the section named in the URL after arriving from another page. The
+ * browser's own jump happens against the prerendered markup, which React then
+ * replaces, so it is repeated once the real section exists.
+ */
+export function useHashLanding() {
   useEffect(() => {
-    const sections = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
-
-    if (sections.length === 0) return
-
-    // Ratios are accumulated across callbacks rather than read from `entries`
-    // alone: a callback only reports sections whose intersection *changed*, so
-    // picking the winner from that slice alone leaves the highlight stale.
-    const ratios = new Map<string, number>()
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0)
-        })
-
-        let bestId = ''
-        let bestRatio = 0
-        ratios.forEach((ratio, id) => {
-          if (ratio > bestRatio) {
-            bestRatio = ratio
-            bestId = id
-          }
-        })
-        setActive(bestId)
-      },
-      { rootMargin: '-20% 0px -50% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] },
-    )
-
-    sections.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [ids])
-
-  return active
+    const id = window.location.hash.slice(1)
+    if (!id) return
+    // A reload or Back should restore the reader's place, not jump again.
+    const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    if (entry && entry.type !== 'navigate') return
+    const land = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+    land()
+    // Web fonts can rewrap the text above and push the section down. Correct
+    // for that once, unless the reader has already started scrolling.
+    const landedAt = window.scrollY
+    void document.fonts.ready.then(() => {
+      if (Math.abs(window.scrollY - landedAt) < 2) land()
+    })
+  }, [])
 }
